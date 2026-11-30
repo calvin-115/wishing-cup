@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Palette and fonts taken from wishingcup.com's GoHighLevel theme variables. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background: #ffffff;
+  --color-foreground: #626262;
+  --color-ink: #1e1e1e;
+  --color-gold: #daa54e;
+  --color-gold-dark: #b48841;
+  --color-terracotta: #bc7f6a;
+  --color-sage: #6d7a71;
+  --color-cream: #f1e9de;
+  --color-latte: #e8d7c7;
+  --color-sand: #d9cac1;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-playfair-display);
+  --font-headline: var(--font-playfair-display-sc);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* In the base layer so utilities like text-white can override it. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-headline);
+    color: var(--color-ink);
+  }
 }
