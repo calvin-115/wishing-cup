@@ -1,4 +1,3 @@
-// Class names shared by the admin pages, so the dashboard stays visually consistent.
 export const cardClass = "rounded-2xl border border-latte bg-white";
 export const inputClass =
   "w-full rounded-lg border border-latte bg-white px-3 py-2.5 text-ink focus:border-gold focus:outline-none";

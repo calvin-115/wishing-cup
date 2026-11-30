@@ -6,16 +6,14 @@ type FinalistRowProps = {
   story: string;
   photoUrl: string | null;
   sizes: string;
-  // Alternates the photo side down the page.
   reverse?: boolean;
   result?: { percent: number; count: number };
   badges?: string[];
   children?: React.ReactNode;
 };
 
-// Shared by /vote and the admin preview so the preview is exactly what voters
-// see. Container queries (not screen width) decide the layout, so it stacks
-// in the admin's narrow preview column and sits side by side on /vote.
+// Used by /vote and the admin preview. Container queries (not screen width)
+// let it stack in the narrow preview column.
 export function FinalistRow({
   number,
   name,

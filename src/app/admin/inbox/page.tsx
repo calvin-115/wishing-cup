@@ -17,8 +17,7 @@ import {
 
 export const metadata: Metadata = { title: "Inbox" };
 
-// The layout swaps admin pages for a sign-in form when signed out, so Next
-// can't validate them for instant navigation; they need live data anyway.
+// Behind a sign-in check and always live, so there is nothing to prefetch.
 export const instant = false;
 
 const tabs = [
@@ -42,7 +41,6 @@ function inboxUrl(tab: TabKey, id?: string) {
 }
 
 export default async function InboxPage({ searchParams }: PageProps<"/admin/inbox">) {
-  // See the comment in layout.tsx: keeps Supabase calls to real requests.
   await connection();
   const params = await searchParams;
   const tab = tabs.find((t) => t.key === params.tab)?.key ?? "all";

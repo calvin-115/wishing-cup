@@ -17,18 +17,15 @@ import {
 
 export const metadata: Metadata = { title: "Overview" };
 
-// The layout swaps admin pages for a sign-in form when signed out, so Next
-// can't validate them for instant navigation; they need live data anyway.
+// Behind a sign-in check and always live, so there is nothing to prefetch.
 export const instant = false;
 
 export default async function AdminOverviewPage() {
-  // See the comment in layout.tsx: keeps Supabase calls to real requests.
   await connection();
   const supabase = await createClient();
 
   const polls = await supabase.from("polls").select().order("created_at", { ascending: false });
   if (polls.error) throw polls.error;
-  // Show the running vote, or else the most recent poll.
   const current = polls.data.find((poll) => poll.status === "open") ?? polls.data[0];
 
   const today = new Date().toLocaleDateString("en-US", {

@@ -27,14 +27,12 @@ import {
 
 export const metadata: Metadata = { title: "Wish Polls" };
 
-// The layout swaps admin pages for a sign-in form when signed out, so Next
-// can't validate them for instant navigation; they need live data anyway.
+// Behind a sign-in check and always live, so there is nothing to prefetch.
 export const instant = false;
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
 export default async function PollsPage({ searchParams }: PageProps<"/admin/polls">) {
-  // See the comment in layout.tsx: keeps Supabase calls to real requests.
   await connection();
   const { poll: pollParam, edit } = await searchParams;
   const supabase = await createClient();

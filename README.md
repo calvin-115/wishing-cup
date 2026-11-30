@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wishing Cup
 
-## Getting Started
+Website for Wishing Cup café: the public site, monthly wish voting at `/vote`, and an owner dashboard at `/admin`.
 
-First, run the development server:
+Built with Next.js, Tailwind CSS and Supabase (database, email sign-in and file storage).
+
+## Running it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create `.env.local` with the project's Supabase keys (Supabase dashboard → Project Settings → API):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+On a demo or preview deployment, also set `NEXT_PUBLIC_SITE_URL` to that address. Any address other than wishingcup.com is kept out of search results.
 
-## Learn More
+## Where things are
 
-To learn more about Next.js, take a look at the following resources:
+| Path | What it does |
+| --- | --- |
+| `src/app/(site)` | Public pages |
+| `src/app/(site)/form-actions.ts` | Saves the contact, event, careers and wish forms |
+| `src/app/(site)/vote` | Voting page and the vote action |
+| `src/app/admin` | Dashboard: overview, poll editor, inbox. `actions.ts` has every dashboard action |
+| `src/app/auth` | Email sign-in for voters and admins |
+| `src/content` | Menu, blog posts, reviews and legal pages, edited as plain text |
+| `src/lib` | Form fields, poll rules, SEO settings, Supabase client |
+| `supabase` | Database setup |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Tables:
 
-## Deploy on Vercel
+- `polls`: one per month. Only one can be open at a time.
+- `finalists`: the wishes in a poll.
+- `votes`: one per person per poll.
+- `submissions`: every form sent from the site.
+- `admins`: who can use the dashboard.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The permission rules live in the database, so they apply no matter how the data is reached. Visitors can send forms but can't read them, voters can only vote in open polls, and only admins can manage polls or read the inbox.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To set up a new Supabase project, run these in the SQL editor in order:
+
+1. `supabase/schema.sql`
+2. `supabase/002-poll-editor.sql`
+3. `supabase/003-inbox.sql`
+
+## Adding an admin
+
+1. Have the person sign in once at `/admin` so their account exists.
+2. In the Supabase SQL editor, run:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'owner@example.com';
+```

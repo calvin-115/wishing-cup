@@ -37,8 +37,7 @@ export default function VotePage() {
 }
 
 async function Ballot() {
-  // Supabase reads the clock to check session expiry, which Next rejects
-  // during runtime prefetching; this keeps the ballot to real requests.
+  // Supabase checks the clock for session expiry, which Next blocks while prefetching.
   await connection();
   const supabase = await createClient();
 

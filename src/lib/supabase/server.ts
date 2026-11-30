@@ -11,9 +11,7 @@ export async function createClient() {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll(cookiesToSet) {
-        // Server Components can't set cookies and throw here. That's safe to
-        // ignore because src/proxy.ts refreshes the session before render;
-        // Server Actions and Route Handlers can set cookies and don't throw.
+        // Server Components can't set cookies; src/proxy.ts already refreshed the session.
         try {
           for (const { name, value, options } of cookiesToSet) {
             cookieStore.set(name, value, options);

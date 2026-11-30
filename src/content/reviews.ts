@@ -1,4 +1,4 @@
-// Generated from the live wishingcup.com pages; edit freely.
+// Copied from the live wishingcup.com site.
 
 export type Review = { name: string; date: string; text: string };
 

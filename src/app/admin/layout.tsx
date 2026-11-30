@@ -23,8 +23,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
 // Only decides what to render. Every admin action re-checks admin access,
 // and row-level security protects the data itself.
 async function AdminGate({ children }: { children: React.ReactNode }) {
-  // Supabase reads the clock to check session expiry, which Next rejects
-  // during runtime prefetching; this keeps the check to real requests.
+  // Supabase checks the clock for session expiry, which Next blocks while prefetching.
   await connection();
   const supabase = await createClient();
 

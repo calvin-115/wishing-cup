@@ -1,4 +1,4 @@
-// Generated from the live wishingcup.com pages; edit freely.
+// Copied from the live wishingcup.com site.
 
 export type MenuItem = { title: string; description: string; image: string | null };
 export type MenuGroup = { title: string | null; items: MenuItem[] };

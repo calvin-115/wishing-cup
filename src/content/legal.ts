@@ -1,4 +1,4 @@
-// Generated from the live wishingcup.com pages; edit freely.
+// Copied from the live wishingcup.com site.
 
 /** Sanitized HTML: only basic text tags and links survive extraction. */
 export const legal: Record<"terms-of-service" | "privacy-policy", string> = {
