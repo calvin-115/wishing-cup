@@ -11,7 +11,8 @@ export function EmailLinkForm({ next }: { next: "/vote" | "/admin" }) {
   if (state.status === "sent") {
     return (
       <p role="status" className="font-semibold text-ink">
-        Check your inbox for a sign-in link, and open it in this browser.
+        Check your inbox for a sign-in link. If it&apos;s not there in a minute,
+        check your junk folder.
       </p>
     );
   }

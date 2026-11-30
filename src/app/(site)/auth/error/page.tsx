@@ -8,9 +8,8 @@ export default function AuthErrorPage() {
     <section className="mx-auto max-w-xl space-y-6 px-[5%] py-28 text-center">
       <h1 className="text-4xl">That link didn&apos;t work</h1>
       <p>
-        Email links expire after an hour, can only be used once, and must be
-        opened in the same browser you requested them from. Request a new one
-        and try again.
+        Email links expire after an hour and can only be used once. Request a
+        new one and try again.
       </p>
       <ButtonLink href="/vote">Back to Voting</ButtonLink>
     </section>
